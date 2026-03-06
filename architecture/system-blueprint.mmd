@@ -1,0 +1,21 @@
+flowchart LR
+    A[Plan/Requirement Agent] --> B[Code Agent]
+    B --> C[Quality Agent]
+    C --> D[CI Gate]
+    D --> E[Release Decision]
+    E --> F[Deploy/Operate/Monitor]
+    F --> G[Observability Data]
+    G --> H[Evaluation Center]
+    H --> I[Policy & Model Router]
+    I --> A
+    J[Enterprise Knowledge/RAG] --> A
+    J --> B
+    J --> C
+    L[Design Adapter SDK] --> A
+    L --> B
+    M[Figma Adapter Impl] --> L
+    K[Audit Trail] --> I
+    A --> K
+    B --> K
+    C --> K
+    D --> K

@@ -1,0 +1,6 @@
+Write-Host "[AI-DevOps] Bootstrap started"
+Write-Host "1) Copy .env.example to .env"
+Write-Host "2) Confirm private deployment prerequisites"
+Write-Host "3) Review docs/p0-solution-design.md and governance/governance-baseline.md"
+Write-Host "4) Start local placeholders with docker compose up -d"
+Write-Host "[AI-DevOps] Bootstrap finished"

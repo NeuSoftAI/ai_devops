@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "redmine-assistant": {
+      "command": "uv",
+      "args": ["run", "server.py"],
+      "cwd": "./services/mcp-redmine-assistant",
+      "env": {
+        "REDMINE_BASE_URL": "${REDMINE_BASE_URL}",
+        "REDMINE_API_KEY": "${REDMINE_API_KEY}",
+        "MCP_HOST": "127.0.0.1",
+        "MCP_PORT": "8020"
+      }
+    }
+  }
+}

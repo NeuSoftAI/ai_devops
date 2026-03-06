@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "figma-tools": {
+      "command": "uv",
+      "args": ["run", "server.py"],
+      "cwd": "./services/mcp-figma-codegen",
+      "env": {
+        "FIGMA_TOKEN": "${FIGMA_TOKEN}",
+        "MCP_HOST": "127.0.0.1",
+        "MCP_PORT": "8030"
+      }
+    }
+  }
+}

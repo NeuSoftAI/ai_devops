@@ -1,0 +1,13 @@
+profile: customer-redmine-private
+provider: redmine
+deployment_mode: private
+endpoint:
+  base_url: https://redmine.customer.internal
+auth:
+  type: api-key
+security:
+  secret_source: vault_or_env
+  audit_required: true
+automation:
+  risk_mode: semi
+  high_risk_requires_approval: true

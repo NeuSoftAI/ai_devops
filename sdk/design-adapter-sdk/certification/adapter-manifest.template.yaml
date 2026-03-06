@@ -1,0 +1,45 @@
+manifestVersion: 1.0.0
+adapter:
+  name: <adapter-name>
+  provider: <figma|custom|other>
+  version: <semver>
+  sdkCompatibility: ">=1.0.0"
+  ownerTeam: <team-name>
+  contact: <email-or-group>
+capabilities:
+  extractFileKey: true
+  extractNodeId: true
+  getFile: true
+  getNodes: true
+  renderImages: true
+  fetchBinary: true
+constraints:
+  maxQps: 20
+  timeoutMs: 30000
+  retries: 2
+  supportedFormats:
+    - png
+    - svg
+security:
+  authType: <bearer|mtls|api-key>
+  secretSource: <vault|env>
+  dataResidency: <in-region>
+  auditEventRequired: true
+  piiLoggingAllowed: false
+observability:
+  metrics:
+    - adapter_request_total
+    - adapter_error_total
+    - adapter_latency_ms
+    - adapter_success_ratio
+  logs:
+    structured: true
+    redactSecrets: true
+slo:
+  availability: 99.9
+  p95LatencyMs: 1500
+  successRatio: 99.0
+release:
+  rolloutPolicy: shadow_then_canary_then_full
+  rollbackSupported: true
+  deprecationPolicyDays: 90

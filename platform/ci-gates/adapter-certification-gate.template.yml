@@ -1,0 +1,42 @@
+name: adapter-certification-gate
+
+on:
+  pull_request:
+    paths:
+      - 'sdk/design-adapter-sdk/**'
+      - 'services/**adapter**/**'
+  workflow_dispatch:
+
+jobs:
+  validate-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate adapter manifest exists
+        run: |
+          test -f sdk/design-adapter-sdk/certification/adapter-manifest.template.yaml
+      - name: Validate compatibility test template exists
+        run: |
+          test -f evaluations/adapter-certification/compatibility-test.template.yaml
+
+  run-compatibility-tests:
+    needs: validate-manifest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run compatibility test runner (placeholder)
+        run: |
+          echo "Run adapter compatibility suite here"
+          echo "Output compatibility-report.json"
+
+  governance-gates:
+    needs: run-compatibility-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required artifacts
+        run: |
+          test -f compatibility-report.json || (echo "missing report" && exit 1)
+      - name: Block merge when gates fail
+        run: |
+          echo "Implement pass-rate / critical-failure checks"

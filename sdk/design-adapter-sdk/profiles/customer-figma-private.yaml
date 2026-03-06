@@ -1,0 +1,12 @@
+profile: customer-figma-private
+provider: figma
+deployment_mode: private
+network_policy:
+  egress_allowlist:
+    - api.figma.com
+security:
+  secret_source: vault_or_env
+  audit_required: true
+automation:
+  risk_mode: semi
+  high_risk_requires_approval: true

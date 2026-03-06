@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "figma-tools": {
+      "command": "uv",
+      "args": ["run", "server.py"],
+      "env": {
+        "FIGMA_TOKEN": "${FIGMA_TOKEN}" 
+      }
+    }
+  }
+}

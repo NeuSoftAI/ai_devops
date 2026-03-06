@@ -1,0 +1,37 @@
+name: workitem-adapter-certification-gate
+
+on:
+  pull_request:
+    paths:
+      - 'sdk/workitem-adapter-sdk/**'
+      - 'services/**redmine**/**'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifest and test template
+        run: |
+          test -f sdk/workitem-adapter-sdk/certification/workitem-adapter-manifest.template.yaml
+          test -f evaluations/workitem-adapter-certification/compatibility-test.template.yaml
+
+  compatibility:
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run workitem compatibility suite (placeholder)
+        run: |
+          echo "Run workitem adapter tests here"
+          echo "Generate compatibility-report.json"
+
+  governance-gates:
+    needs: compatibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check compatibility artifact exists
+        run: |
+          test -f compatibility-report.json || (echo "missing compatibility-report.json" && exit 1)

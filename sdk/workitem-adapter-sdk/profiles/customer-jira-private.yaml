@@ -1,0 +1,13 @@
+profile: customer-jira-private
+provider: jira
+deployment_mode: private
+endpoint:
+  base_url: https://jira.customer.internal
+auth:
+  type: bearer_or_oauth
+security:
+  secret_source: vault_or_env
+  audit_required: true
+automation:
+  risk_mode: semi
+  high_risk_requires_approval: true

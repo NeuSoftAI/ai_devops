@@ -1,0 +1,61 @@
+version: '3.8'
+services:
+  model-gateway:
+    image: alpine:latest
+    command: ["sh", "-c", "while true; do echo model-gateway running; sleep 3600; done"]
+    ports:
+      - "8001:8001"
+
+  rag-service:
+    image: alpine:latest
+    command: ["sh", "-c", "while true; do echo rag-service running; sleep 3600; done"]
+    ports:
+      - "8002:8002"
+
+  eval-service:
+    image: alpine:latest
+    command: ["sh", "-c", "while true; do echo eval-service running; sleep 3600; done"]
+    ports:
+      - "8003:8003"
+
+  audit-service:
+    image: alpine:latest
+    command: ["sh", "-c", "while true; do echo audit-service running; sleep 3600; done"]
+    ports:
+      - "8004:8004"
+
+  policy-center:
+    image: alpine:latest
+    command: ["sh", "-c", "while true; do echo policy-center running; sleep 3600; done"]
+    ports:
+      - "8005:8005"
+
+  release-risk-engine:
+    image: alpine:latest
+    command: ["sh", "-c", "while true; do echo release-risk-engine running; sleep 3600; done"]
+    ports:
+      - "8006:8006"
+
+  ops-insight-service:
+    image: alpine:latest
+    command: ["sh", "-c", "while true; do echo ops-insight-service running; sleep 3600; done"]
+    ports:
+      - "8007:8007"
+
+  developer-portal-backend:
+    image: alpine:latest
+    command: ["sh", "-c", "while true; do echo developer-portal-backend running; sleep 3600; done"]
+    ports:
+      - "8008:8008"
+
+  data-management-service:
+    image: alpine:latest
+    command: ["sh", "-c", "while true; do echo data-management-service running; sleep 3600; done"]
+    ports:
+      - "8009:8009"
+
+  mcp-redmine-assistant:
+    image: alpine:latest
+    command: ["sh", "-c", "while true; do echo mcp-redmine-assistant running; sleep 3600; done"]
+    ports:
+      - "8020:8020"

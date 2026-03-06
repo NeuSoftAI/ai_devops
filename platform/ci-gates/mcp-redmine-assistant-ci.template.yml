@@ -1,0 +1,26 @@
+name: mcp-redmine-assistant-ci
+
+on:
+  pull_request:
+    paths:
+      - 'services/mcp-redmine-assistant/**'
+  workflow_dispatch:
+
+jobs:
+  test-redmine-assistant:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/mcp-redmine-assistant
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run unit tests
+        run: |
+          pytest -q

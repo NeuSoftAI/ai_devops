@@ -1,0 +1,24 @@
+manifestVersion: 1.0.0
+adapter:
+  name: <workitem-adapter-name>
+  provider: <redmine|jira|custom>
+  version: <semver>
+  sdkCompatibility: ">=1.0.0"
+  ownerTeam: <team>
+capabilities:
+  getIssue: true
+  listIssues: true
+  createIssue: true
+  updateIssue: true
+  addNote: true
+  transitionIssue: true
+security:
+  authType: <api-key|oauth|bearer|mtls>
+  secretSource: <vault|env>
+  auditEventRequired: true
+slo:
+  availability: 99.9
+  p95LatencyMs: 1500
+release:
+  rolloutPolicy: shadow_then_canary_then_full
+  rollbackSupported: true

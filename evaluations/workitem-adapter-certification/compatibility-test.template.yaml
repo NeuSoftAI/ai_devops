@@ -1,0 +1,38 @@
+suite: workitem-adapter-compatibility
+version: 1.0.0
+requiredTests:
+  - id: ISSUE_GET_001
+    name: get_issue_success
+    type: contract
+    expected: pass
+  - id: ISSUE_LIST_001
+    name: list_issues_success
+    type: contract
+    expected: pass
+  - id: ISSUE_CREATE_001
+    name: create_issue_success
+    type: integration
+    expected: pass
+  - id: ISSUE_UPDATE_001
+    name: update_issue_success
+    type: integration
+    expected: pass
+  - id: ISSUE_NOTE_001
+    name: add_note_success
+    type: integration
+    expected: pass
+  - id: ISSUE_TRANSITION_001
+    name: transition_issue_success
+    type: integration
+    expected: pass
+  - id: AUTH_401_001
+    name: auth_failure_standard_error
+    type: resilience
+    expected: pass
+  - id: AUDIT_001
+    name: audit_event_generated
+    type: governance
+    expected: pass
+gates:
+  minPassRate: 1.0
+  maxCriticalFailures: 0

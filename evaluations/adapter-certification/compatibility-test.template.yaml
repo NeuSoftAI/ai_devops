@@ -1,0 +1,55 @@
+suite: adapter-compatibility
+version: 1.0.0
+requiredTests:
+  - id: URL_PARSE_001
+    name: extract_file_key_valid_url
+    type: contract
+    expected: pass
+  - id: URL_PARSE_002
+    name: extract_node_id_valid_url
+    type: contract
+    expected: pass
+  - id: API_GETFILE_001
+    name: get_file_success
+    type: integration
+    expected: pass
+  - id: API_GETNODES_001
+    name: get_nodes_success
+    type: integration
+    expected: pass
+  - id: IMG_RENDER_001
+    name: render_images_png_svg
+    type: integration
+    expected: pass
+  - id: AUTH_401_001
+    name: auth_failure_must_return_standard_error
+    type: resilience
+    expected: pass
+  - id: TIMEOUT_001
+    name: timeout_must_return_standard_error
+    type: resilience
+    expected: pass
+  - id: RATE_LIMIT_001
+    name: rate_limit_must_return_standard_error
+    type: resilience
+    expected: pass
+  - id: AUDIT_001
+    name: audit_event_generated
+    type: governance
+    expected: pass
+  - id: REDACTION_001
+    name: logs_must_not_include_secrets
+    type: governance
+    expected: pass
+gates:
+  minPassRate: 1.0
+  maxCriticalFailures: 0
+  maxHighFailures: 0
+  requiredCoverage:
+    contract: 100
+    resilience: 100
+    governance: 100
+artifacts:
+  - compatibility-report.json
+  - adapter-manifest.resolved.yaml
+  - logs-redaction-report.json
